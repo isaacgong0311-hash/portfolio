@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { motion, useInView } from "framer-motion";
+import { motion, useInView, useMotionValue, useSpring, useTransform } from "framer-motion";
 
 const FEATURED = {
   title: "StrikeLab",
@@ -84,6 +84,36 @@ function GithubIcon() {
   );
 }
 
+// 3-D tilt card
+function TiltCard({ children, className }: { children: React.ReactNode; className?: string }) {
+  const mx = useMotionValue(0);
+  const my = useMotionValue(0);
+  const rotX = useTransform(my, [-0.5, 0.5], [7, -7]);
+  const rotY = useTransform(mx, [-0.5, 0.5], [-7, 7]);
+  const scale = useMotionValue(1);
+  const sRotX = useSpring(rotX, { stiffness: 280, damping: 24 });
+  const sRotY = useSpring(rotY, { stiffness: 280, damping: 24 });
+  const sScale = useSpring(scale, { stiffness: 280, damping: 24 });
+
+  return (
+    <div style={{ perspective: "1000px" }}>
+      <motion.div
+        className={className}
+        style={{ rotateX: sRotX, rotateY: sRotY, scale: sScale }}
+        onMouseMove={(e) => {
+          const r = e.currentTarget.getBoundingClientRect();
+          mx.set((e.clientX - r.left) / r.width - 0.5);
+          my.set((e.clientY - r.top) / r.height - 0.5);
+          scale.set(1.025);
+        }}
+        onMouseLeave={() => { mx.set(0); my.set(0); scale.set(1); }}
+      >
+        {children}
+      </motion.div>
+    </div>
+  );
+}
+
 export default function Projects() {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: "-80px" });
@@ -92,25 +122,25 @@ export default function Projects() {
     <section id="projects" className="py-28 px-6 bg-slate-900/30" ref={ref}>
       <div className="max-w-5xl mx-auto">
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
+          initial={{ opacity: 0, y: 30, filter: "blur(8px)" }}
+          animate={inView ? { opacity: 1, y: 0, filter: "blur(0px)" } : {}}
+          transition={{ duration: 0.65 }}
           className="mb-12"
         >
           <p className="font-mono text-cyan-400 text-sm mb-3">02. projects</p>
-          <h2 className="text-4xl font-bold mb-3">What I've Built</h2>
+          <h2 className="text-4xl font-bold mb-3">What I&apos;ve Built</h2>
           <p className="text-slate-400 max-w-xl">
             From options pricing education to AI tutors to hackathon finance tools — real projects,
             shipped.
           </p>
         </motion.div>
 
-        {/* Featured */}
+        {/* Featured — shimmer on hover */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, delay: 0.1 }}
-          className="bg-slate-900 border border-slate-700 rounded-2xl overflow-hidden mb-8 group"
+          initial={{ opacity: 0, y: 40, filter: "blur(8px)" }}
+          animate={inView ? { opacity: 1, y: 0, filter: "blur(0px)" } : {}}
+          transition={{ duration: 0.65, delay: 0.1 }}
+          className="shimmer-card bg-slate-900 border border-slate-700 rounded-2xl overflow-hidden mb-8"
         >
           <div className="grid md:grid-cols-5">
             <div className="md:col-span-3 p-8">
@@ -140,7 +170,7 @@ export default function Projects() {
                   href={FEATURED.live}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-2 px-5 py-2.5 bg-cyan-400 text-slate-900 text-sm font-semibold rounded-lg hover:bg-cyan-300 transition-colors"
+                  className="flex items-center gap-2 px-5 py-2.5 bg-cyan-400 text-slate-900 text-sm font-semibold rounded-lg hover:bg-cyan-300 transition-all hover:scale-[1.04] active:scale-[0.97]"
                 >
                   View Live ↗
                 </a>
@@ -169,59 +199,66 @@ export default function Projects() {
                   ["09", "Option Strategies"],
                   ["10", "Binomial Trees"],
                 ].map(([num, title]) => (
-                  <div key={num} className="flex items-center gap-3 text-xs font-mono">
+                  <motion.div
+                    key={num}
+                    initial={{ opacity: 0, x: -10 }}
+                    animate={inView ? { opacity: 1, x: 0 } : {}}
+                    transition={{ duration: 0.35, delay: 0.3 + Number(num) * 0.06 }}
+                    className="flex items-center gap-3 text-xs font-mono"
+                  >
                     <span className="text-cyan-400/50 w-5">{num}</span>
                     <span className="text-slate-500">{title}</span>
-                  </div>
+                  </motion.div>
                 ))}
               </div>
             </div>
           </div>
         </motion.div>
 
-        {/* Grid */}
+        {/* Grid with 3-D tilt */}
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {PROJECTS.map((p, i) => (
             <motion.div
               key={p.title}
-              initial={{ opacity: 0, y: 25 }}
-              animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.45, delay: 0.2 + i * 0.07 }}
-              className="bg-slate-900 border border-slate-800 rounded-xl p-6 flex flex-col hover:border-slate-700 transition-colors"
+              initial={{ opacity: 0, y: 30, filter: "blur(6px)" }}
+              animate={inView ? { opacity: 1, y: 0, filter: "blur(0px)" } : {}}
+              transition={{ duration: 0.5, delay: 0.2 + i * 0.08 }}
             >
-              <div className="flex items-start justify-between mb-3">
-                <div className="flex flex-wrap gap-2">
-                  {p.badge && (
-                    <span className={`text-xs font-mono px-2 py-0.5 rounded border ${p.badgeColor}`}>
-                      {p.badge}
+              <TiltCard className="shimmer-card bg-slate-900 border border-slate-800 rounded-xl p-6 flex flex-col h-full hover:border-slate-700 transition-colors">
+                <div className="flex items-start justify-between mb-3">
+                  <div className="flex flex-wrap gap-2">
+                    {p.badge && (
+                      <span className={`text-xs font-mono px-2 py-0.5 rounded border ${p.badgeColor}`}>
+                        {p.badge}
+                      </span>
+                    )}
+                    <span className={`text-xs font-mono px-2 py-0.5 rounded border ${langColor[p.lang] ?? "text-slate-400 border-slate-700"}`}>
+                      {p.lang}
                     </span>
-                  )}
-                  <span className={`text-xs font-mono px-2 py-0.5 rounded border ${langColor[p.lang] ?? "text-slate-400 border-slate-700"}`}>
-                    {p.lang}
-                  </span>
-                </div>
-                <div className="flex items-center gap-3 shrink-0 ml-2">
-                  {p.live && (
-                    <a href={p.live} target="_blank" rel="noopener noreferrer" className="text-slate-500 hover:text-cyan-400 transition-colors" title="Live site">
-                      <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                      </svg>
+                  </div>
+                  <div className="flex items-center gap-3 shrink-0 ml-2">
+                    {p.live && (
+                      <a href={p.live} target="_blank" rel="noopener noreferrer" className="text-slate-500 hover:text-cyan-400 transition-colors" title="Live site">
+                        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                        </svg>
+                      </a>
+                    )}
+                    <a href={p.github} target="_blank" rel="noopener noreferrer" className="text-slate-500 hover:text-slate-200 transition-colors">
+                      <GithubIcon />
                     </a>
-                  )}
-                  <a href={p.github} target="_blank" rel="noopener noreferrer" className="text-slate-500 hover:text-slate-200 transition-colors">
-                    <GithubIcon />
-                  </a>
+                  </div>
                 </div>
-              </div>
-              <h3 className="font-semibold text-slate-200 mb-2">{p.title}</h3>
-              <p className="text-slate-500 text-xs leading-relaxed mb-4 flex-1">{p.description}</p>
-              <div className="flex flex-wrap gap-1.5">
-                {p.tags.map((t) => (
-                  <span key={t} className="px-2 py-0.5 text-xs font-mono bg-slate-800 text-slate-500 rounded">
-                    {t}
-                  </span>
-                ))}
-              </div>
+                <h3 className="font-semibold text-slate-200 mb-2">{p.title}</h3>
+                <p className="text-slate-500 text-xs leading-relaxed mb-4 flex-1">{p.description}</p>
+                <div className="flex flex-wrap gap-1.5">
+                  {p.tags.map((t) => (
+                    <span key={t} className="px-2 py-0.5 text-xs font-mono bg-slate-800 text-slate-500 rounded">
+                      {t}
+                    </span>
+                  ))}
+                </div>
+              </TiltCard>
             </motion.div>
           ))}
         </div>
@@ -229,7 +266,7 @@ export default function Projects() {
         <motion.div
           initial={{ opacity: 0 }}
           animate={inView ? { opacity: 1 } : {}}
-          transition={{ duration: 0.6, delay: 0.7 }}
+          transition={{ duration: 0.6, delay: 0.8 }}
           className="mt-8 text-center"
         >
           <a

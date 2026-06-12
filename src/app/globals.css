@@ -4,6 +4,13 @@
 
 html {
   scroll-behavior: smooth;
+  cursor: none;
+}
+
+a, button, input[type="range"] { cursor: none; }
+
+@media (hover: none) {
+  html, a, button, input[type="range"] { cursor: auto; }
 }
 
 @keyframes floatDim {
@@ -32,7 +39,25 @@ html {
   50%, 100% { opacity: 0; }
 }
 
+@keyframes shimmer {
+  0%   { transform: translateX(-100%) skewX(-12deg); }
+  100% { transform: translateX(280%) skewX(-12deg); }
+}
+
 .cursor-blink { animation: blink 1s step-end infinite; }
+
+.shimmer-card { position: relative; overflow: hidden; }
+.shimmer-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.04), transparent);
+  transform: translateX(-100%) skewX(-12deg);
+  pointer-events: none;
+}
+.shimmer-card:hover::after {
+  animation: shimmer 0.75s ease-in-out forwards;
+}
 
 ::-webkit-scrollbar { width: 5px; }
 ::-webkit-scrollbar-track { background: #060914; }

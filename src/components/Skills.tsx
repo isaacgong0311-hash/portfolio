@@ -48,9 +48,9 @@ export default function Skills() {
     <section id="skills" className="py-28 px-6 bg-slate-900/30">
       <div className="max-w-5xl mx-auto" ref={ref}>
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
+          initial={{ opacity: 0, y: 30, filter: "blur(8px)" }}
+          animate={inView ? { opacity: 1, y: 0, filter: "blur(0px)" } : {}}
+          transition={{ duration: 0.65 }}
           className="mb-12"
         >
           <p className="font-mono text-cyan-400 text-sm mb-3">03. skills</p>
@@ -61,22 +61,31 @@ export default function Skills() {
           {categories.map((cat, i) => (
             <motion.div
               key={cat.title}
-              initial={{ opacity: 0, y: 25 }}
-              animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.5, delay: i * 0.1 }}
+              initial={{ opacity: 0, y: 30, filter: "blur(8px)" }}
+              animate={inView ? { opacity: 1, y: 0, filter: "blur(0px)" } : {}}
+              transition={{ duration: 0.55, delay: i * 0.1 }}
               className="bg-slate-900 border border-slate-800 rounded-xl p-6"
             >
               <h3 className="text-sm font-mono text-slate-500 uppercase tracking-wider mb-4">
                 {cat.title}
               </h3>
               <div className="flex flex-wrap gap-2">
-                {cat.items.map((item) => (
-                  <span
+                {cat.items.map((item, j) => (
+                  <motion.span
                     key={item}
-                    className={`px-3 py-1 rounded-md text-sm font-mono border ${cat.color}`}
+                    initial={{ opacity: 0, scale: 0.6, y: 8 }}
+                    animate={inView ? { opacity: 1, scale: 1, y: 0 } : {}}
+                    transition={{
+                      type: "spring",
+                      stiffness: 380,
+                      damping: 22,
+                      delay: 0.15 + i * 0.1 + j * 0.045,
+                    }}
+                    whileHover={{ scale: 1.08, y: -2 }}
+                    className={`px-3 py-1 rounded-md text-sm font-mono border ${cat.color} cursor-default`}
                   >
                     {item}
-                  </span>
+                  </motion.span>
                 ))}
               </div>
             </motion.div>
