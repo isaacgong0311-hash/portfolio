@@ -96,9 +96,9 @@ export default function Hero() {
         </div>
 
         <p className="text-slate-400 text-base md:text-lg leading-relaxed mb-10 max-w-2xl mx-auto">
-          High school freshman building quantitative finance tools from scratch — options pricers,
-          backtesting frameworks, and order book simulators. AIME qualifier. Interested in
-          stochastic calculus and market microstructure.
+          High school freshman shipping real projects — from a browser-based options pricing
+          education platform (StrikeLab) to AI tutors and hackathon finance tools. AIME qualifier.
+          TypeScript, Python, R.
         </p>
 
         <div className="flex flex-col sm:flex-row gap-3 justify-center">

@@ -3,82 +3,86 @@
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
 
-const CPP_SNIPPET = `// Black-Scholes closed-form call price
-double BlackScholes::call_price(
-    double S, double K, double T,
-    double r, double sigma
-) {
-    double d1 = (std::log(S / K) + (r + 0.5 * sigma * sigma) * T)
-                / (sigma * std::sqrt(T));
-    double d2 = d1 - sigma * std::sqrt(T);
+const FEATURED = {
+  title: "StrikeLab",
+  description:
+    "Browser-based options pricing education for high schoolers — ten structured lessons from calls/puts to binomial trees, a Pyodide-powered in-browser Python playground where students implement the Greeks themselves, and a real-time Greek visualizer with live sliders.",
+  detail:
+    "Teaches Black-Scholes by making students build the engine, not just read about it. Implements Newton-Raphson implied volatility, put-call parity, full Greek surface — running entirely in the browser via WebAssembly.",
+  tags: ["Next.js 16", "TypeScript", "Pyodide", "CodeMirror 6", "Recharts", "Clerk", "Stripe"],
+  lang: "TypeScript",
+  live: "https://strikelabco.vercel.app",
+  github: "https://github.com/isaacgong0311-hash/strikelab",
+};
 
-    return S * norm_cdf(d1)
-         - K * std::exp(-r * T) * norm_cdf(d2);
-}
-
-// Greeks
-double BlackScholes::delta(double S, double K, double T,
-                           double r, double sigma) {
-    double d1 = compute_d1(S, K, T, r, sigma);
-    return norm_cdf(d1);  // call delta
-}`;
-
-const ROADMAP = [
+const PROJECTS = [
   {
-    version: "V1",
-    title: "Black-Scholes Pricer",
-    desc: "Closed-form call/put pricing, all five Greeks (Δ Γ θ ν ρ), CLI interface.",
-    status: "complete",
-    lang: "C++",
+    title: "FinPath",
+    description:
+      "AI financial coaching for underserved communities — a deterministic TypeScript finance engine (debt amortization, health scoring, emergency timeline) paired with a Groq LLaMA 3.3 coach that explains the numbers in plain English. Built in 72 hours.",
+    tags: ["Next.js 14", "Groq", "LLaMA 3.3 70B", "TypeScript"],
+    lang: "TypeScript",
+    live: "https://finpath-cyan.vercel.app",
+    github: "https://github.com/isaacgong0311-hash/finpath",
+    badge: "STEMinate Hacks 2026",
+    badgeColor: "text-amber-400 border-amber-400/30 bg-amber-400/5",
   },
   {
-    version: "V2",
-    title: "Monte Carlo Engine",
-    desc: "Stochastic simulation with antithetic variates and control variates for variance reduction.",
-    status: "next",
-    lang: "C++",
+    title: "StemSage",
+    description:
+      "AI Socratic STEM tutor that teaches through questions, not answers. Streaming Groq responses with KaTeX math rendering across five subjects. The AI is forbidden from giving direct answers in guided mode.",
+    tags: ["Next.js 15", "Groq", "KaTeX", "TypeScript"],
+    lang: "TypeScript",
+    github: "https://github.com/isaacgong0311-hash/stemsage",
+    badge: "DSH Hacks V1",
+    badgeColor: "text-violet-400 border-violet-400/30 bg-violet-400/5",
   },
   {
-    version: "V3",
-    title: "Exotic Options",
-    desc: "Binomial tree for American options, Asian and barrier path-dependent options.",
-    status: "planned",
-    lang: "C++",
+    title: "Westwood AI Club Website",
+    description:
+      "Official site for the Westwood HS AI Club (84 members). JSON-driven content architecture — meeting archive, member leaderboard, project gallery, competition tracker. Officers update content by editing JSON, no code needed.",
+    tags: ["Next.js 16", "Framer Motion", "Tailwind CSS v4"],
+    lang: "TypeScript",
+    github: "https://github.com/isaacgong0311-hash/westwoodai-website",
   },
   {
-    version: "V4",
-    title: "Backtesting Framework",
-    desc: "Event-driven backtester built from scratch. Strategy engine, fill simulation, performance metrics.",
-    status: "planned",
+    title: "Resume Screener",
+    description:
+      "NLP resume-to-job-description scoring engine. TF-IDF feature extraction with cosine similarity ranking, FastAPI inference endpoint, configurable scoring rubric.",
+    tags: ["Python", "FastAPI", "scikit-learn", "NLP"],
     lang: "Python",
+    github: "https://github.com/isaacgong0311-hash/resume-screener",
   },
   {
-    version: "V5",
-    title: "Order Book Simulator",
-    desc: "L2 order book in C++. Market impact modeling, queue priority, latency simulation.",
-    status: "planned",
-    lang: "C++",
+    title: "Sentiment Analysis API",
+    description:
+      "DistilBERT-powered multi-class sentiment classifier with a FastAPI inference server. Fine-tuned HuggingFace transformer for production-grade text classification.",
+    tags: ["Python", "DistilBERT", "FastAPI", "HuggingFace"],
+    lang: "Python",
+    github: "https://github.com/isaacgong0311-hash/sentiment-analysis-api",
   },
   {
-    version: "∞",
-    title: "Capstone Research",
-    desc: "Original project merging competition math with quant finance — stochastic processes paper.",
-    status: "planned",
-    lang: "C++ / Python",
+    title: "GenLink App",
+    description:
+      "AI-powered digital literacy assistant for elderly users. Provides plain-language step-by-step guidance for common tech tasks, with a conversational AI that adapts to the user's pace.",
+    tags: ["TypeScript", "Next.js", "AI"],
+    lang: "TypeScript",
+    github: "https://github.com/isaacgong0311-hash/GenLink-App",
   },
 ];
 
-const statusStyle: Record<string, string> = {
-  complete: "bg-emerald-400/10 text-emerald-400 border-emerald-400/30",
-  next:     "bg-amber-400/10 text-amber-400 border-amber-400/30",
-  planned:  "bg-slate-700/50 text-slate-500 border-slate-700",
+const langColor: Record<string, string> = {
+  TypeScript: "text-sky-400 border-sky-400/20 bg-sky-400/5",
+  Python: "text-yellow-400 border-yellow-400/20 bg-yellow-400/5",
 };
 
-const statusLabel: Record<string, string> = {
-  complete: "Complete",
-  next:     "In Progress",
-  planned:  "Planned",
-};
+function GithubIcon() {
+  return (
+    <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" />
+    </svg>
+  );
+}
 
 export default function Projects() {
   const ref = useRef(null);
@@ -94,136 +98,148 @@ export default function Projects() {
           className="mb-12"
         >
           <p className="font-mono text-cyan-400 text-sm mb-3">02. projects</p>
-          <h2 className="text-4xl font-bold mb-3">Options Pricing Engine</h2>
+          <h2 className="text-4xl font-bold mb-3">What I've Built</h2>
           <p className="text-slate-400 max-w-xl">
-            A single coherent project growing from a BSM pricer into a full quantitative toolkit.
-            Built to understand the math, not just use it.
+            From options pricing education to AI tutors to hackathon finance tools — real projects,
+            shipped.
           </p>
         </motion.div>
 
-        {/* Featured card */}
+        {/* Featured */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6, delay: 0.1 }}
-          className="bg-slate-900 border border-slate-700 rounded-2xl overflow-hidden mb-10"
+          className="bg-slate-900 border border-slate-700 rounded-2xl overflow-hidden mb-8 group"
         >
-          <div className="grid md:grid-cols-2">
-            {/* Info */}
-            <div className="p-8 flex flex-col justify-between">
-              <div>
-                <div className="flex items-center gap-3 mb-4">
-                  <span className="px-2.5 py-1 rounded-md text-xs font-mono bg-emerald-400/10 text-emerald-400 border border-emerald-400/30">
-                    V1 Complete
-                  </span>
-                  <span className="px-2.5 py-1 rounded-md text-xs font-mono bg-cyan-400/10 text-cyan-400 border border-cyan-400/20">
-                    C++17
-                  </span>
-                </div>
-                <h3 className="text-2xl font-bold mb-3">Black-Scholes Pricer</h3>
-                <p className="text-slate-400 text-sm leading-relaxed mb-6">
-                  Full implementation of the Black-Scholes-Merton model: closed-form call/put
-                  prices, all five Greeks, put-call parity verification, and a CLI for interactive
-                  pricing. Built from first principles — every formula derived on paper before
-                  being coded.
-                </p>
-                <div className="flex flex-wrap gap-2 mb-6">
-                  {["Black-Scholes", "Options Greeks", "Numerical Methods", "CMake", "CLI"].map((t) => (
-                    <span key={t} className="px-2.5 py-1 text-xs font-mono bg-slate-800 text-slate-400 rounded-md">
-                      {t}
-                    </span>
-                  ))}
-                </div>
+          <div className="grid md:grid-cols-5">
+            <div className="md:col-span-3 p-8">
+              <div className="flex items-center gap-3 mb-5 flex-wrap">
+                <span className="text-xs font-mono px-2.5 py-1 rounded-md border bg-emerald-400/5 text-emerald-400 border-emerald-400/20">
+                  ★ Featured
+                </span>
+                <span className={`text-xs font-mono px-2.5 py-1 rounded-md border ${langColor["TypeScript"]}`}>
+                  TypeScript
+                </span>
+                <span className="text-xs font-mono px-2.5 py-1 rounded-md border bg-cyan-400/5 text-cyan-400 border-cyan-400/20">
+                  Live
+                </span>
               </div>
-              <a
-                href="https://github.com/hogri"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-sm text-cyan-400 hover:text-cyan-300 transition-colors font-mono"
-              >
-                <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" />
-                </svg>
-                github.com/hogri
-              </a>
+              <h3 className="text-2xl font-bold mb-3">{FEATURED.title}</h3>
+              <p className="text-slate-400 text-sm leading-relaxed mb-4">{FEATURED.description}</p>
+              <p className="text-slate-500 text-xs leading-relaxed mb-6">{FEATURED.detail}</p>
+              <div className="flex flex-wrap gap-2 mb-7">
+                {FEATURED.tags.map((t) => (
+                  <span key={t} className="px-2.5 py-1 text-xs font-mono bg-slate-800 text-slate-400 rounded-md">
+                    {t}
+                  </span>
+                ))}
+              </div>
+              <div className="flex items-center gap-5">
+                <a
+                  href={FEATURED.live}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2 px-5 py-2.5 bg-cyan-400 text-slate-900 text-sm font-semibold rounded-lg hover:bg-cyan-300 transition-colors"
+                >
+                  View Live ↗
+                </a>
+                <a
+                  href={FEATURED.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2 text-sm text-slate-400 hover:text-slate-200 transition-colors font-mono"
+                >
+                  <GithubIcon /> Source
+                </a>
+              </div>
             </div>
-
-            {/* Code snippet */}
-            <div className="bg-[#0a0f1e] border-l border-slate-800 p-6 overflow-auto">
-              <div className="flex items-center gap-2 mb-4">
-                <div className="w-3 h-3 rounded-full bg-red-500/60" />
-                <div className="w-3 h-3 rounded-full bg-amber-500/60" />
-                <div className="w-3 h-3 rounded-full bg-emerald-500/60" />
-                <span className="ml-3 text-xs text-slate-600 font-mono">black_scholes.cpp</span>
+            <div className="md:col-span-2 bg-[#0a0f1e] border-l border-slate-800 p-6 flex flex-col justify-center">
+              <p className="text-xs font-mono text-slate-600 mb-4">// curriculum overview</p>
+              <div className="space-y-2">
+                {[
+                  ["01", "Option Fundamentals"],
+                  ["02", "Intrinsic & Time Value"],
+                  ["03", "Black-Scholes Model"],
+                  ["04", "Greeks: Δ & Γ"],
+                  ["05", "Greeks: θ & ν"],
+                  ["06", "Rho & Full Picture"],
+                  ["07", "Put-Call Parity"],
+                  ["08", "Implied Volatility"],
+                  ["09", "Option Strategies"],
+                  ["10", "Binomial Trees"],
+                ].map(([num, title]) => (
+                  <div key={num} className="flex items-center gap-3 text-xs font-mono">
+                    <span className="text-cyan-400/50 w-5">{num}</span>
+                    <span className="text-slate-500">{title}</span>
+                  </div>
+                ))}
               </div>
-              <pre className="text-xs leading-relaxed font-mono text-slate-300 overflow-x-auto">
-                <code>{CPP_SNIPPET.split("\n").map((line, i) => {
-                  const trimmed = line;
-                  const isComment = trimmed.trim().startsWith("//");
-                  const isKeyword = /\b(double|return|void)\b/.test(trimmed);
-                  return (
-                    <span key={i} className={`block ${isComment ? "text-slate-600" : ""}`}>
-                      {trimmed}
-                    </span>
-                  );
-                })}</code>
-              </pre>
             </div>
           </div>
         </motion.div>
 
-        {/* Roadmap */}
+        {/* Grid */}
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {PROJECTS.map((p, i) => (
+            <motion.div
+              key={p.title}
+              initial={{ opacity: 0, y: 25 }}
+              animate={inView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.45, delay: 0.2 + i * 0.07 }}
+              className="bg-slate-900 border border-slate-800 rounded-xl p-6 flex flex-col hover:border-slate-700 transition-colors"
+            >
+              <div className="flex items-start justify-between mb-3">
+                <div className="flex flex-wrap gap-2">
+                  {p.badge && (
+                    <span className={`text-xs font-mono px-2 py-0.5 rounded border ${p.badgeColor}`}>
+                      {p.badge}
+                    </span>
+                  )}
+                  <span className={`text-xs font-mono px-2 py-0.5 rounded border ${langColor[p.lang] ?? "text-slate-400 border-slate-700"}`}>
+                    {p.lang}
+                  </span>
+                </div>
+                <div className="flex items-center gap-3 shrink-0 ml-2">
+                  {p.live && (
+                    <a href={p.live} target="_blank" rel="noopener noreferrer" className="text-slate-500 hover:text-cyan-400 transition-colors" title="Live site">
+                      <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                      </svg>
+                    </a>
+                  )}
+                  <a href={p.github} target="_blank" rel="noopener noreferrer" className="text-slate-500 hover:text-slate-200 transition-colors">
+                    <GithubIcon />
+                  </a>
+                </div>
+              </div>
+              <h3 className="font-semibold text-slate-200 mb-2">{p.title}</h3>
+              <p className="text-slate-500 text-xs leading-relaxed mb-4 flex-1">{p.description}</p>
+              <div className="flex flex-wrap gap-1.5">
+                {p.tags.map((t) => (
+                  <span key={t} className="px-2 py-0.5 text-xs font-mono bg-slate-800 text-slate-500 rounded">
+                    {t}
+                  </span>
+                ))}
+              </div>
+            </motion.div>
+          ))}
+        </div>
+
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, delay: 0.2 }}
+          initial={{ opacity: 0 }}
+          animate={inView ? { opacity: 1 } : {}}
+          transition={{ duration: 0.6, delay: 0.7 }}
+          className="mt-8 text-center"
         >
-          <h3 className="text-lg font-semibold text-slate-300 mb-6 font-mono">
-            // project roadmap
-          </h3>
-          <div className="relative">
-            {/* Vertical line */}
-            <div className="absolute left-8 top-0 bottom-0 w-px bg-slate-800 hidden sm:block" />
-
-            <div className="space-y-4">
-              {ROADMAP.map((item, i) => (
-                <motion.div
-                  key={item.version}
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={inView ? { opacity: 1, x: 0 } : {}}
-                  transition={{ duration: 0.4, delay: 0.25 + i * 0.07 }}
-                  className={`relative sm:pl-20 ${item.status === "planned" ? "opacity-50" : ""}`}
-                >
-                  {/* Node */}
-                  <div
-                    className={`hidden sm:flex absolute left-5 top-4 w-6 h-6 rounded-full items-center justify-center text-[10px] font-mono font-bold border ${
-                      item.status === "complete"
-                        ? "bg-emerald-400/20 border-emerald-400/50 text-emerald-400"
-                        : item.status === "next"
-                        ? "bg-amber-400/20 border-amber-400/50 text-amber-400"
-                        : "bg-slate-800 border-slate-700 text-slate-600"
-                    }`}
-                  >
-                    {item.version === "∞" ? "∞" : i + 1}
-                  </div>
-
-                  <div className="bg-slate-900 border border-slate-800 rounded-xl p-5 flex flex-col sm:flex-row sm:items-center gap-4">
-                    <div className="flex-1">
-                      <div className="flex items-center gap-3 mb-1 flex-wrap">
-                        <span className="font-mono text-xs text-slate-600">{item.version}</span>
-                        <span className="font-semibold text-slate-200">{item.title}</span>
-                        <span className={`px-2 py-0.5 rounded text-xs font-mono border ${statusStyle[item.status]}`}>
-                          {statusLabel[item.status]}
-                        </span>
-                      </div>
-                      <p className="text-sm text-slate-500">{item.desc}</p>
-                    </div>
-                    <span className="text-xs font-mono text-slate-600 whitespace-nowrap">{item.lang}</span>
-                  </div>
-                </motion.div>
-              ))}
-            </div>
-          </div>
+          <a
+            href="https://github.com/isaacgong0311-hash"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 text-sm text-slate-500 hover:text-slate-300 transition-colors font-mono"
+          >
+            <GithubIcon /> View all repos on GitHub →
+          </a>
         </motion.div>
       </div>
     </section>

@@ -6,8 +6,8 @@ import { motion, useInView } from "framer-motion";
 const stats = [
   { label: "Competition", value: "AIME Qualifier" },
   { label: "Year", value: "Freshman (2026)" },
-  { label: "Languages", value: "C++ · Python · R · SQL" },
-  { label: "Focus", value: "Quant Finance" },
+  { label: "Languages", value: "TS · Python · R · SQL" },
+  { label: "Hackathons", value: "STEMinate · DSH Hacks" },
 ];
 
 export default function About() {
@@ -34,22 +34,21 @@ export default function About() {
             className="space-y-6 text-slate-400 leading-relaxed"
           >
             <p>
-              I'm a high school freshman with a deep interest in the mathematics of financial
-              markets. My entry point was math competitions — I qualified for AIME as a freshman,
-              competing under AMC 10/12 — but I quickly became fascinated by how the same
-              probabilistic thinking applies to derivatives pricing.
+              I'm a high school freshman who builds things. My range spans options pricing
+              education platforms, AI tutors, hackathon finance tools, and NLP pipelines — but
+              the common thread is: understand the math first, then implement it.
             </p>
             <p>
-              My current focus is building a{" "}
-              <span className="text-slate-200">quantitative finance toolkit from scratch</span>{" "}
-              in C++: starting with a Black-Scholes options pricer (V1 complete), scaling toward
-              Monte Carlo simulation, exotic options, and eventually an event-driven backtester.
-              The goal is a coherent 3-year project arc, not disconnected one-offs.
+              <span className="text-slate-200">StrikeLab</span> is my flagship project — a
+              browser-based platform that teaches Black-Scholes by making students write the
+              Greeks themselves in a live Pyodide playground. I built it because quant finance
+              is gatekept behind elite university networks. I'm also an AIME qualifier, which is
+              where a lot of the mathematical intuition comes from.
             </p>
             <p>
-              I believe the best way to understand a model is to implement it yourself, from the
-              math down to the memory layout. Every line in this repo started with a derivation on
-              paper.
+              I've shipped projects at multiple hackathons (STEMinate Hacks, DSH Hacks), help
+              run the Westwood AI Club (84 members), and build production ML pipelines in Python.
+              Interested in the intersection of rigorous math and real systems.
             </p>
           </motion.div>
 
