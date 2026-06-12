@@ -10,7 +10,6 @@ const FEATURED = {
   detail:
     "Teaches Black-Scholes by making students build the engine, not just read about it. Implements Newton-Raphson implied volatility, put-call parity, full Greek surface — running entirely in the browser via WebAssembly.",
   tags: ["Next.js 16", "TypeScript", "Pyodide", "CodeMirror 6", "Recharts", "Clerk", "Stripe"],
-  lang: "TypeScript",
   live: "https://strikelabco.vercel.app",
   github: "https://github.com/isaacgong0311-hash/strikelab",
 };
@@ -19,28 +18,28 @@ const PROJECTS = [
   {
     title: "FinPath",
     description:
-      "AI financial coaching for underserved communities — a deterministic TypeScript finance engine (debt amortization, health scoring, emergency timeline) paired with a Groq LLaMA 3.3 coach that explains the numbers in plain English. Built in 72 hours.",
+      "AI financial coaching for underserved communities — deterministic TypeScript finance engine paired with a Groq LLaMA 3.3 coach. Built in 72 hours at STEMinate Hacks.",
     tags: ["Next.js 14", "Groq", "LLaMA 3.3 70B", "TypeScript"],
     lang: "TypeScript",
     live: "https://finpath-cyan.vercel.app",
     github: "https://github.com/isaacgong0311-hash/finpath",
     badge: "STEMinate Hacks 2026",
-    badgeColor: "text-amber-400 border-amber-400/30 bg-amber-400/5",
+    badgeClass: "text-amber-400 border-amber-400/30 bg-amber-400/5",
   },
   {
     title: "StemSage",
     description:
-      "AI Socratic STEM tutor that teaches through questions, not answers. Streaming Groq responses with KaTeX math rendering across five subjects. The AI is forbidden from giving direct answers in guided mode.",
+      "AI Socratic STEM tutor that teaches through questions. Streaming Groq responses with KaTeX math rendering. Forbidden from giving direct answers in guided mode.",
     tags: ["Next.js 15", "Groq", "KaTeX", "TypeScript"],
     lang: "TypeScript",
     github: "https://github.com/isaacgong0311-hash/stemsage",
     badge: "DSH Hacks V1",
-    badgeColor: "text-violet-400 border-violet-400/30 bg-violet-400/5",
+    badgeClass: "text-violet-400 border-violet-400/30 bg-violet-400/5",
   },
   {
-    title: "Westwood AI Club Website",
+    title: "Westwood AI Club",
     description:
-      "Official site for the Westwood HS AI Club (84 members). JSON-driven content architecture — meeting archive, member leaderboard, project gallery, competition tracker. Officers update content by editing JSON, no code needed.",
+      "Official site for the Westwood HS AI Club (84 members). JSON-driven — meeting archive, leaderboard, project gallery. Officers update content without touching code.",
     tags: ["Next.js 16", "Framer Motion", "Tailwind CSS v4"],
     lang: "TypeScript",
     github: "https://github.com/isaacgong0311-hash/westwoodai-website",
@@ -48,7 +47,7 @@ const PROJECTS = [
   {
     title: "Resume Screener",
     description:
-      "NLP resume-to-job-description scoring engine. TF-IDF feature extraction with cosine similarity ranking, FastAPI inference endpoint, configurable scoring rubric.",
+      "NLP resume-to-job-description scoring engine. TF-IDF feature extraction with cosine similarity ranking, FastAPI inference endpoint.",
     tags: ["Python", "FastAPI", "scikit-learn", "NLP"],
     lang: "Python",
     github: "https://github.com/isaacgong0311-hash/resume-screener",
@@ -64,14 +63,14 @@ const PROJECTS = [
   {
     title: "GenLink App",
     description:
-      "AI-powered digital literacy assistant for elderly users. Provides plain-language step-by-step guidance for common tech tasks, with a conversational AI that adapts to the user's pace.",
+      "AI-powered digital literacy assistant for elderly users. Plain-language step-by-step guidance for common tech tasks with conversational AI.",
     tags: ["TypeScript", "Next.js", "AI"],
     lang: "TypeScript",
     github: "https://github.com/isaacgong0311-hash/GenLink-App",
   },
 ];
 
-const langColor: Record<string, string> = {
+const langClass: Record<string, string> = {
   TypeScript: "text-sky-400 border-sky-400/20 bg-sky-400/5",
   Python: "text-yellow-400 border-yellow-400/20 bg-yellow-400/5",
 };
@@ -84,16 +83,15 @@ function GithubIcon() {
   );
 }
 
-// 3-D tilt card
 function TiltCard({ children, className }: { children: React.ReactNode; className?: string }) {
   const mx = useMotionValue(0);
   const my = useMotionValue(0);
-  const rotX = useTransform(my, [-0.5, 0.5], [7, -7]);
-  const rotY = useTransform(mx, [-0.5, 0.5], [-7, 7]);
+  const rotX = useTransform(my, [-0.5, 0.5], [6, -6]);
+  const rotY = useTransform(mx, [-0.5, 0.5], [-6, 6]);
   const scale = useMotionValue(1);
-  const sRotX = useSpring(rotX, { stiffness: 280, damping: 24 });
-  const sRotY = useSpring(rotY, { stiffness: 280, damping: 24 });
-  const sScale = useSpring(scale, { stiffness: 280, damping: 24 });
+  const sRotX = useSpring(rotX, { stiffness: 300, damping: 26 });
+  const sRotY = useSpring(rotY, { stiffness: 300, damping: 26 });
+  const sScale = useSpring(scale, { stiffness: 300, damping: 26 });
 
   return (
     <div style={{ perspective: "1000px" }}>
@@ -104,7 +102,7 @@ function TiltCard({ children, className }: { children: React.ReactNode; classNam
           const r = e.currentTarget.getBoundingClientRect();
           mx.set((e.clientX - r.left) / r.width - 0.5);
           my.set((e.clientY - r.top) / r.height - 0.5);
-          scale.set(1.025);
+          scale.set(1.02);
         }}
         onMouseLeave={() => { mx.set(0); my.set(0); scale.set(1); }}
       >
@@ -119,48 +117,47 @@ export default function Projects() {
   const inView = useInView(ref, { once: true, margin: "-80px" });
 
   return (
-    <section id="projects" className="py-28 px-6 bg-slate-900/30" ref={ref}>
+    <section id="projects" className="py-32 px-6" ref={ref}>
       <div className="max-w-5xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 30, filter: "blur(8px)" }}
           animate={inView ? { opacity: 1, y: 0, filter: "blur(0px)" } : {}}
           transition={{ duration: 0.65 }}
-          className="mb-12"
+          className="mb-14"
         >
-          <p className="font-mono text-cyan-400 text-sm mb-3">02. projects</p>
-          <h2 className="text-4xl font-bold mb-3">What I&apos;ve Built</h2>
-          <p className="text-slate-400 max-w-xl">
-            From options pricing education to AI tutors to hackathon finance tools — real projects,
-            shipped.
+          <p className="font-mono text-cyan-400 text-xs tracking-widest uppercase mb-3">Featured Work</p>
+          <h2 className="text-4xl md:text-5xl font-bold mb-4 text-zinc-100">What I&apos;ve Built</h2>
+          <p className="text-zinc-400 max-w-xl text-base">
+            From options pricing education to AI tutors — real projects, shipped.
           </p>
         </motion.div>
 
-        {/* Featured — shimmer on hover */}
+        {/* Featured StrikeLab */}
         <motion.div
           initial={{ opacity: 0, y: 40, filter: "blur(8px)" }}
           animate={inView ? { opacity: 1, y: 0, filter: "blur(0px)" } : {}}
           transition={{ duration: 0.65, delay: 0.1 }}
-          className="shimmer-card bg-slate-900 border border-slate-700 rounded-2xl overflow-hidden mb-8"
+          className="glow-card rounded-2xl overflow-hidden mb-8"
         >
           <div className="grid md:grid-cols-5">
-            <div className="md:col-span-3 p-8">
-              <div className="flex items-center gap-3 mb-5 flex-wrap">
+            <div className="md:col-span-3 p-8 md:p-10">
+              <div className="flex items-center gap-3 mb-6 flex-wrap">
                 <span className="text-xs font-mono px-2.5 py-1 rounded-md border bg-emerald-400/5 text-emerald-400 border-emerald-400/20">
                   ★ Featured
                 </span>
-                <span className={`text-xs font-mono px-2.5 py-1 rounded-md border ${langColor["TypeScript"]}`}>
+                <span className={`text-xs font-mono px-2.5 py-1 rounded-md border ${langClass["TypeScript"]}`}>
                   TypeScript
                 </span>
                 <span className="text-xs font-mono px-2.5 py-1 rounded-md border bg-cyan-400/5 text-cyan-400 border-cyan-400/20">
-                  Live
+                  Live ↗
                 </span>
               </div>
-              <h3 className="text-2xl font-bold mb-3">{FEATURED.title}</h3>
-              <p className="text-slate-400 text-sm leading-relaxed mb-4">{FEATURED.description}</p>
-              <p className="text-slate-500 text-xs leading-relaxed mb-6">{FEATURED.detail}</p>
-              <div className="flex flex-wrap gap-2 mb-7">
+              <h3 className="text-3xl font-bold mb-3 text-zinc-100">{FEATURED.title}</h3>
+              <p className="text-zinc-400 text-sm leading-relaxed mb-3">{FEATURED.description}</p>
+              <p className="text-zinc-600 text-xs leading-relaxed mb-7">{FEATURED.detail}</p>
+              <div className="flex flex-wrap gap-2 mb-8">
                 {FEATURED.tags.map((t) => (
-                  <span key={t} className="px-2.5 py-1 text-xs font-mono bg-slate-800 text-slate-400 rounded-md">
+                  <span key={t} className="px-2.5 py-1 text-xs font-mono bg-zinc-800 text-zinc-400 rounded-lg border border-zinc-700/50">
                     {t}
                   </span>
                 ))}
@@ -170,7 +167,7 @@ export default function Projects() {
                   href={FEATURED.live}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-2 px-5 py-2.5 bg-cyan-400 text-slate-900 text-sm font-semibold rounded-lg hover:bg-cyan-300 transition-all hover:scale-[1.04] active:scale-[0.97]"
+                  className="flex items-center gap-2 px-6 py-3 bg-cyan-400 text-zinc-900 text-sm font-semibold rounded-xl hover:bg-cyan-300 transition-all hover:scale-[1.04] active:scale-[0.97]"
                 >
                   View Live ↗
                 </a>
@@ -178,15 +175,15 @@ export default function Projects() {
                   href={FEATURED.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-2 text-sm text-slate-400 hover:text-slate-200 transition-colors font-mono"
+                  className="flex items-center gap-2 text-sm text-zinc-400 hover:text-zinc-100 transition-colors font-mono"
                 >
                   <GithubIcon /> Source
                 </a>
               </div>
             </div>
-            <div className="md:col-span-2 bg-[#0a0f1e] border-l border-slate-800 p-6 flex flex-col justify-center">
-              <p className="text-xs font-mono text-slate-600 mb-4">// curriculum overview</p>
-              <div className="space-y-2">
+            <div className="md:col-span-2 bg-zinc-950/60 border-t md:border-t-0 md:border-l border-zinc-800/60 p-8 flex flex-col justify-center">
+              <p className="text-xs font-mono text-zinc-700 mb-5">// curriculum — 10 lessons</p>
+              <div className="space-y-2.5">
                 {[
                   ["01", "Option Fundamentals"],
                   ["02", "Intrinsic & Time Value"],
@@ -201,13 +198,13 @@ export default function Projects() {
                 ].map(([num, title]) => (
                   <motion.div
                     key={num}
-                    initial={{ opacity: 0, x: -10 }}
+                    initial={{ opacity: 0, x: -12 }}
                     animate={inView ? { opacity: 1, x: 0 } : {}}
-                    transition={{ duration: 0.35, delay: 0.3 + Number(num) * 0.06 }}
+                    transition={{ duration: 0.35, delay: 0.35 + Number(num) * 0.055 }}
                     className="flex items-center gap-3 text-xs font-mono"
                   >
-                    <span className="text-cyan-400/50 w-5">{num}</span>
-                    <span className="text-slate-500">{title}</span>
+                    <span className="text-cyan-400/40 w-5 shrink-0">{num}</span>
+                    <span className="text-zinc-500">{title}</span>
                   </motion.div>
                 ))}
               </div>
@@ -215,45 +212,47 @@ export default function Projects() {
           </div>
         </motion.div>
 
-        {/* Grid with 3-D tilt */}
+        {/* Project grid */}
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {PROJECTS.map((p, i) => (
             <motion.div
               key={p.title}
               initial={{ opacity: 0, y: 30, filter: "blur(6px)" }}
               animate={inView ? { opacity: 1, y: 0, filter: "blur(0px)" } : {}}
-              transition={{ duration: 0.5, delay: 0.2 + i * 0.08 }}
+              transition={{ duration: 0.5, delay: 0.25 + i * 0.08 }}
             >
-              <TiltCard className="shimmer-card bg-slate-900 border border-slate-800 rounded-xl p-6 flex flex-col h-full hover:border-slate-700 transition-colors">
-                <div className="flex items-start justify-between mb-3">
+              <TiltCard className="glow-card rounded-2xl p-6 flex flex-col h-full">
+                <div className="flex items-start justify-between mb-4">
                   <div className="flex flex-wrap gap-2">
                     {p.badge && (
-                      <span className={`text-xs font-mono px-2 py-0.5 rounded border ${p.badgeColor}`}>
+                      <span className={`text-xs font-mono px-2 py-0.5 rounded-md border ${p.badgeClass}`}>
                         {p.badge}
                       </span>
                     )}
-                    <span className={`text-xs font-mono px-2 py-0.5 rounded border ${langColor[p.lang] ?? "text-slate-400 border-slate-700"}`}>
+                    <span className={`text-xs font-mono px-2 py-0.5 rounded-md border ${langClass[p.lang] ?? "text-zinc-400 border-zinc-700"}`}>
                       {p.lang}
                     </span>
                   </div>
                   <div className="flex items-center gap-3 shrink-0 ml-2">
                     {p.live && (
-                      <a href={p.live} target="_blank" rel="noopener noreferrer" className="text-slate-500 hover:text-cyan-400 transition-colors" title="Live site">
+                      <a href={p.live} target="_blank" rel="noopener noreferrer"
+                        className="text-zinc-600 hover:text-cyan-400 transition-colors" title="Live site">
                         <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
                         </svg>
                       </a>
                     )}
-                    <a href={p.github} target="_blank" rel="noopener noreferrer" className="text-slate-500 hover:text-slate-200 transition-colors">
+                    <a href={p.github} target="_blank" rel="noopener noreferrer"
+                      className="text-zinc-600 hover:text-zinc-200 transition-colors">
                       <GithubIcon />
                     </a>
                   </div>
                 </div>
-                <h3 className="font-semibold text-slate-200 mb-2">{p.title}</h3>
-                <p className="text-slate-500 text-xs leading-relaxed mb-4 flex-1">{p.description}</p>
+                <h3 className="font-semibold text-zinc-100 text-base mb-2.5">{p.title}</h3>
+                <p className="text-zinc-500 text-xs leading-relaxed mb-5 flex-1">{p.description}</p>
                 <div className="flex flex-wrap gap-1.5">
                   {p.tags.map((t) => (
-                    <span key={t} className="px-2 py-0.5 text-xs font-mono bg-slate-800 text-slate-500 rounded">
+                    <span key={t} className="px-2 py-0.5 text-xs font-mono bg-zinc-800/80 text-zinc-500 rounded-md border border-zinc-700/40">
                       {t}
                     </span>
                   ))}
@@ -266,14 +265,14 @@ export default function Projects() {
         <motion.div
           initial={{ opacity: 0 }}
           animate={inView ? { opacity: 1 } : {}}
-          transition={{ duration: 0.6, delay: 0.8 }}
-          className="mt-8 text-center"
+          transition={{ duration: 0.6, delay: 0.9 }}
+          className="mt-10 text-center"
         >
           <a
             href="https://github.com/isaacgong0311-hash"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 text-sm text-slate-500 hover:text-slate-300 transition-colors font-mono"
+            className="inline-flex items-center gap-2 text-sm text-zinc-600 hover:text-zinc-300 transition-colors font-mono"
           >
             <GithubIcon /> View all repos on GitHub →
           </a>

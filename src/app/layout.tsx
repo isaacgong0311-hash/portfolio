@@ -1,22 +1,19 @@
 import type { Metadata } from "next";
-import { IBM_Plex_Mono } from "next/font/google";
+import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 
-const mono = IBM_Plex_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-mono",
-});
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
+const mono  = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono" });
 
 export const metadata: Metadata = {
   title: "Isaac Gong — Quantitative Developer",
-  description: "High school developer building quantitative finance tools. AIME qualifier.",
+  description: "High school freshman shipping quant finance tools, AI tutors, and hackathon projects. AIME qualifier.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={mono.variable}>
-      <body className="font-mono bg-[#060402] text-[#ff8c00] h-screen overflow-hidden">
+    <html lang="en" className={`${inter.variable} ${mono.variable}`}>
+      <body className="bg-[#09090b] text-zinc-100 font-sans antialiased">
         {children}
       </body>
     </html>
